@@ -87,6 +87,19 @@
 .signup-outcomes dt { font-size: 14px; }
 .signup-outcomes dd { margin: 0; font-size: 18px; font-weight: 700; }
 .signup-analytics .platform-analytics-table table { min-width: 640px; table-layout: auto; }
+.acquisition-analytics .acquisition-table table { min-width: 880px; table-layout: auto; }
+.acquisition-table:focus-visible { outline: 2px solid #0f6b9b; outline-offset: 3px; }
+.acquisition-table th:first-child { width: auto; }
+.acquisition-mobile-table { display: none; }
+@media (max-width: 700px) {
+  .acquisition-analytics .acquisition-desktop-table { display: none; }
+  .acquisition-analytics .acquisition-table .acquisition-mobile-table {
+    display: table;
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .acquisition-analytics .acquisition-mobile-table th:first-child { width: 40%; }
+}
 .platform-analytics-table { overflow-x: auto; }
 .platform-analytics-table table { min-width: 480px; }
 .platform-analytics-table th,

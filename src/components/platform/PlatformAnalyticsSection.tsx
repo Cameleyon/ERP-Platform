@@ -4,6 +4,7 @@ import { useI18n } from "../../i18n/I18nContext"
 import "./PlatformAnalyticsSection.css"
 import PlatformRegistryDialog from "./PlatformRegistryDialog"
 import SignupAnalyticsSection from "./SignupAnalyticsSection"
+import AcquisitionAnalyticsSection from "./AcquisitionAnalyticsSection"
 
 type CountryCount = { countryCode: string; visits: number; uniqueVisitors: number; locations: number }
 type Overview = {
@@ -154,6 +155,7 @@ export default function PlatformAnalyticsSection({ revision = 0 }: { revision?: 
         hasProducts={details === "withProducts" ? true : details === "withoutProducts" ? false : undefined}
         title={details === "withProducts" || details === "withoutProducts" ? text[details] : undefined}
         onClose={() => setDetails(null)} />}
+      <AcquisitionAnalyticsSection startDate={applied.startDate} endDate={applied.endDate} refreshToken={`${refreshKey}:${revision}`} />
       <SignupAnalyticsSection startDate={applied.startDate} endDate={applied.endDate} refreshToken={`${refreshKey}:${revision}`} />
     </section>
   )
